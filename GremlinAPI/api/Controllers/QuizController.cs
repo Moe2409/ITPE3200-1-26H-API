@@ -136,11 +136,12 @@ public class QuizAPIController : ControllerBase
             return NotFound($"Quiz with ID {id} not found.");
         }
 
-        if (_userManager.GetUserId(User) != quizDto.user.id)
+        var user = await _userManager.GetUserAsync(User);
+        if (user.Id != quizDto.user.Id)
         {
             return StatusCode(403, "You're not authorized to modify this quiz.");
         }
-
+                
         // Map updated values
         existingQuiz.title = quizDto.title;
         var incomingIds = quizDto.Questions.Select(q => q.id).ToList();
