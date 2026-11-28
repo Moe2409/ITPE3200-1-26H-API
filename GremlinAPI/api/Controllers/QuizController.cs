@@ -136,7 +136,7 @@ public class QuizAPIController : ControllerBase
             return NotFound($"Quiz with ID {id} not found.");
         }
 
-        if (_userManager.GetUserId(User) != quiz.user_id)
+        if (_userManager.GetUserId(User) != quizDto.user.id)
         {
             return StatusCode(403, "You're not authorized to modify this quiz.");
         }
